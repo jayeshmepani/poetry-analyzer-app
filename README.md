@@ -1,13 +1,12 @@
 # Poetry Analyzer App
 
-A state-of-the-art literary and linguistic analysis engine. The application operates on a pure, asynchronous **FastAPI** architecture and leverages flagship 1.5GB HuggingFace Transformer models for unparalleled sentiment and emotion classification.
+A literary and linguistic analysis application for computational prosody, rhyme, phonology, sentiment, and semantic patterns. It uses a FastAPI backend with classical NLP libraries and configurable Hugging Face transformer models.
 
 ---
 
 ## 🚀 Installation Guide
 
-We support Windows, Linux, and macOS. The backend requires **Python 3.12 (64-bit)**.
-_(Note: Python 3.12 is strictly required over 3.13 due to `pkg_resources` dependencies in the `pronouncing` library)._
+The documented setup targets **Python 3.12 (64-bit)** on Windows, Linux, and macOS. Other Python versions are not stated as supported by this repository's current setup.
 
 ### 1. Prerequisite Build Tools
 
@@ -50,7 +49,7 @@ source venv/bin/activate
 
 ### 3. Install Core Dependencies
 
-Install the required packages. We use strict version pinning to ensure absolute stability between the FastAPI backend and the AI models.
+Install the application dependencies. `requirements.txt` uses bounded version constraints (minimums and upper bounds where needed) to manage compatibility between the backend, NLP stack, and model libraries.
 
 ```bash
 # Upgrade build tools first
@@ -152,12 +151,12 @@ DB_PASSWORD=secret
 
 As defined in `requirements.txt`, the application is powered by a heavily curated AI stack:
 
-- **Web Framework**: FastAPI `0.135.0` + Uvicorn `0.41.0` + Jinja2 `3.1.6`
+- **Web Framework**: FastAPI `>=0.135.1` + Uvicorn `>=0.41.0` + Jinja2 `>=3.1.6`
 - **Deep Learning**: PyTorch `2.10.0` + Transformers `4.49.0`
 - **NLP Pipelines**: spaCy `3.8.11`, NLTK `3.9.3`, Stanza `1.11.1`, indic-nlp-library `0.92`
 - **Text Processing**: textdescriptives `2.8.4`, textstat `0.7.13`, syllables `1.1.5`, pronouncing `0.2.0`
 - **Data & Math**: Pandas `3.0.1`, NumPy `1.26.4`
-- **Database**: SQLAlchemy `2.0.47` + Alembic `1.18.4`
+- **Database**: SQLAlchemy `>=2.0.48` + Alembic `>=1.18.4`
 
 ---
 
@@ -182,7 +181,7 @@ poetry-analyzer-app/
 ├── routes/                 # Web route definitions mapping URLs to controllers
 ├── static/                 # CSS/JS assets
 ├── templates/              # Jinja2 HTML templates
-├── requirements.txt        # Strictly pinned dependencies
+├── requirements.txt        # Bounded dependency constraints
 ├── setup_models.py         # Post-install model downloader (reads .env)
 └── verify_app.py           # Integration test suite
 ```
