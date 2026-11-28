@@ -499,7 +499,7 @@ $8$ fundamental $3$-syllable patterns from the mnemonic **"यमातारा
 | **Soratha**        | $11+13$ (inverse of Doha)                                        | Folk, Surdas                                                                                                                                                                                             |
 | **Kundaliya**      | $24$ mātrās per line across $6$ full lines ($2$ doha + $4$ rola) | The final $11$-mātrā segment of the second doha line repeats as the opening $11$-mātrā segment of the first rola line; each line totals $24$ mātrās. The opening and closing word traditionally coincide |
 | **Rola**           | $24$ mātrās per charan across $4$ charan ($11+13$)               | Paired rhyme, narrative                                                                                                                                                                                  |
-| **Kavitt/Savaiya** | $31$–$33$ varṇas / $22$–$26$ varṇas per charan                   | Ornate court poetry                                                                                                                                                                                      |
+| **Kavitt/Savaiya** | $31\text{–}33$ varṇas / $22\text{–}26$ varṇas per charan         | Ornate court poetry                                                                                                                                                                                      |
 | **Harigitika**     | $28$ mātrās per charan ($16+12$)                                 | Yati after $16$; ends laghu–guru                                                                                                                                                                         |
 | **Barvai**         | $12+7$ mātrās per line                                           | Even charan ends with जगण                                                                                                                                                                                |
 | **Geet**           | Variable, lyrical                                                | Song forms                                                                                                                                                                                               |
@@ -593,7 +593,7 @@ systematic decoding from literal surface to thematic depth.
 | **Raas**            | Circular dance-song form, call-response                                                                                | Gujarati folk           |
 | **Gujarati Ghazal** | AA BA CA... (Beher/Qaafiya/Radif)                                                                                      | Persian/Urdu → Gujarati |
 
-The Japanese $5$–$7$–$5$ pattern counts _on_, not English syllables. Departures
+The Japanese $5\text{–}7\text{–}5$ pattern counts _on_, not English syllables. Departures
 occur in some classical Japanese haiku as well as in modern and translated
 practice; assess the seasonal reference (_kigo_) and cutting word or effect
 (_kireji_) where relevant, without making them universal requirements. See the
@@ -1551,15 +1551,15 @@ Go line-by-line, phrase-by-phrase. For EVERY issue, provide:
 
 ### 4. RATINGS & SCORES
 
-| Category                                           | Score ($0$–$10$) | Justification            |
-| -------------------------------------------------- | ---------------- | ------------------------ |
-| **Technical Craft** (meter, structure, grammar)    | X.X              | One sentence explanation |
-| **Language & Diction** (vocabulary, word choice)   | X.X              | One sentence explanation |
-| **Imagery & Voice** (figurative language, persona) | X.X              | One sentence explanation |
-| **Emotional/Communicative Impact**                 | X.X              | One sentence explanation |
-| **Cultural/Historical Fidelity**                   | X.X              | One sentence explanation |
-| **Originality & Creativity**                       | X.X              | One sentence explanation |
-| **OVERALL QUALITY**                                | X.X              | One sentence explanation |
+| Category                                           | Score ($0\text{–}10$) | Justification            |
+| -------------------------------------------------- | --------------------- | ------------------------ |
+| **Technical Craft** (meter, structure, grammar)    | X.X                   | One sentence explanation |
+| **Language & Diction** (vocabulary, word choice)   | X.X                   | One sentence explanation |
+| **Imagery & Voice** (figurative language, persona) | X.X                   | One sentence explanation |
+| **Emotional/Communicative Impact**                 | X.X                   | One sentence explanation |
+| **Cultural/Historical Fidelity**                   | X.X                   | One sentence explanation |
+| **Originality & Creativity**                       | X.X                   | One sentence explanation |
+| **OVERALL QUALITY**                                | X.X                   | One sentence explanation |
 
 **Rating Rubric:**
 
@@ -1576,8 +1576,8 @@ Go line-by-line, phrase-by-phrase. For EVERY issue, provide:
 
 Use the six dimensions as the overall rubric; break Technical Craft into
 explicit subratings: grammar/orthography, structure, meter/rhythm, rhyme/refrain
-as applicable. Default weights are respectively $25\%$, $15\%$, $20\%$, $20\%$,
-$10\%$ and $10\%$ in table order (excluding OVERALL). Within Technical Craft use
+as applicable. Default weights are respectively $25$%, $15$%, $20$%, $20$%,
+$10$% and $10$% in table order (excluding OVERALL). Within Technical Craft use
 equal weights among applicable observed subratings unless declared otherwise. A
 dimension score is a human- or reader-anchored judgment, not a raw lexical or
 model statistic. Calculate the overall score across observed, applicable
@@ -1590,14 +1590,14 @@ $$
 Record N/A (not applicable), UNAVAILABLE (applicable but missing evidence), and
 UNCERTAIN (range or competing readings); never replace with zero. Report
 applicable weight coverage; default withhold overall if observed applicable
-weight is below $70\%$, or if a mandatory constraint cannot be judged. Default
+weight is below $70$%, or if a mandatory constraint cannot be judged. Default
 weights/threshold are proposed configuration, not validated universal standards.
 Compare scores only under the same profile. Round at presentation.
 
 Example: technical craft $8$, diction $7$, imagery $9$, impact $8$, cultural
 fidelity N/A and originality $7$ give
 $\frac{25\times8+15\times7+20\times9+20\times8+10\times7}{90}=7.94$. Applicable
-observed coverage is $100\%$. If a strict sonnet fails a compulsory rhyme rule,
+observed coverage is $100$%. If a strict sonnet fails a compulsory rhyme rule,
 show formal noncompliance separately even if the overall score is high.
 Publishability is a separate decision; a score of $9$ is not a guarantee of
 acceptance.
@@ -1720,7 +1720,7 @@ applied.
 - **Register and tone:** Colloquial, formal, devotional, lyrical, archaic,
   satirical or another intended register.
 - **Review mode and strictness:** Composition, critique, editing, translation,
-  comparison or another requested task; strictness $1$–$10$ (light copyedit to
+  comparison or another requested task; strictness $1\text{–}10$ (light copyedit to
   forensic review).
 - **Intent and constraints:** Creative objective, pronunciation conventions,
   required elements, protected passages, forbidden changes and relevant

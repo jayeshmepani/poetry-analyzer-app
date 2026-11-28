@@ -231,8 +231,7 @@ greatness. Scansion graphs rhythm: mark ictus (/) vs. nonictus (˘ or ×).
 **Core Metrics:**
 
 - **Scansion:** Count feet (iamb, trochee, anapest, dactyl, spondee). Report
-  adherence percentage: $\frac{\text{strongly regular lines}}{\text{total
-  lines}}\times100\%$.
+  adherence percentage: $\frac{\text{strongly regular lines}}{\text{total lines}}\times 100$%.
 - **Metrical Regularity Score (Heuristic):** Proportion of lines that match
   target foot pattern within $\pm 1$ substitution.
 
@@ -385,8 +384,7 @@ Urdu poetry uses the **Aruz** system (from Arabic ʿArūḍ), where meters
 3. **Syllabify** and assign weight (short/long/overlong).
 4. **Pattern match** against known Bahr templates using DFA (Deterministic
    Finite Automata).
-5. **Score:** $S=\frac{\text{lines matching the detected bahr}}{\text{evaluable
-   lines}}$.
+5. **Score:** $S=\frac{\text{lines matching the detected bahr}}{\text{evaluable lines}}$.
 
 **UPMVM (Urdu Poetry Metrics Verification Model):** Rule-based system reporting
 **94% average accuracy in its own evaluation** in automatic Bahr identification
@@ -410,7 +408,7 @@ Gujarati pronunciation and the intended form:
 - **Ghazal in Gujarati:** Uses same Beher/Qaafiya/Radif system as Urdu, adapted
   to Gujarati phonology.
 - **Computational Resources:** Mehta & Rajyagor’s **Kavan** Gujarati poetry
-  corpus contains more than $300$ poems. Their study reports up to $87.62\%$
+  corpus contains more than $300$ poems. Their study reports up to $87.62$%
   emotion-classification accuracy; its split and reproducibility require further
   examination.
 - **Literary Tradition:** Narsinh Mehta (bhakti), Narmad (modern prose pioneer),
@@ -602,14 +600,10 @@ constraint, not a demonstrated universal optimum for aesthetic pleasure.
   - **Computational Verification:**
 
 $$
-\begin{aligned}
-\mathrm{Valid}_{profile}={}&\mathrm{Structure}\land\mathrm{CommonBahr}\\
-&\land\bigwedge_{i\in S}(\mathrm{Qafiya}_i\land\mathrm{Radif}_i)
-\end{aligned}
+\mathrm{Valid}_{\mathrm{profile}}=\mathrm{Structure}\land\mathrm{CommonBahr}\land\bigwedge_{i\in S}(\mathrm{Qafiya}_i\land\mathrm{Radif}_i)
 $$
 
-- **Qaafiya Density:** $Q_d = \frac{\text{Valid expected rhyme slots}}{\text{All
-  evaluable expected rhyme slots}}$; report missing slots and coverage. S
+- **Qaafiya Density:** $Q_d = \frac{\text{Valid expected rhyme slots}}{\text{All evaluable expected rhyme slots}}$; report missing slots and coverage. S
   includes both lines of the matla and later second lines, plus specified
   additional matlas. Radif is optional (ghair-muraddaf), and maqta/takhallus is
   customary, not mandatory. In the formula, $\mathrm{Radif}_i$ is true by
@@ -915,8 +909,7 @@ $$
 L_d = \frac{\text{Content Words}}{\text{Total Words}} \times 100
 $$
 
-Also known as Ure's Lexical Density: $L_d = (\text{Lexical Items} / \text{Total
-Words}) \times 100$
+Also known as Ure's Lexical Density: $L_d = (\text{Lexical Items} / \text{Total Words}) \times 100$
 
 Higher density indicates more content-word tokens under the chosen tagging
 scheme; difficulty is a separate empirical question.
@@ -946,14 +939,14 @@ report raw counts and uncertainty; do not use arbitrary universal cutoffs.
 
 | Metric                     | Definition / algorithm                                                                                                                                                                                                                                                                 | Interpretation                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| MATTR (moving-average TTR) | For window $w$, $\mathrm{MATTR}=\frac{1}{N-w+1}\sum_{j=1}^{N-w+1}\frac{V_j}{w}$, where $V_j$ is the number of types in window $j$. If $N<w$, unavailable. Typical windows: $25$, $50$ or $100$ tokens; choose before comparison.                                                       | Local diversity; same $w$ required.                                       |
+| MATTR (moving-average TTR) | For window $w$, $\mathrm{MATTR}=\frac{1}{N-w+1}\sum_{j=1}^{N-w+1}\frac{V_j}{w}$, where $V_j$ is the number of types in window $j$. If $N\lt w$, unavailable. Typical windows: $25$, $50$ or $100$ tokens; choose before comparison.                                                    | Local diversity; same $w$ required.                                       |
 | MTLD                       | Accumulate tokens until $\mathrm{TTR}\leq 0.72$, count a factor and reset. Add partial factor $\frac{1-\mathrm{TTR}}{1-0.72}$ at the end; $\mathrm{MTLD}=N/F$, where $F$ is the factor count including the partial factor. Average forward and backward values. If $F=0$, unavailable. | Length of lexical diversity segments; unstable for short text.            |
-| HD-D                       | For sample size $d$ (often $42$), $\mathrm{HD\text{-}D}=\frac{1}{d}\sum_{i=1}^{V}\left[1-\frac{\binom{N-f_i}{d}}{\binom{N}{d}}\right]$. If $N<d$, unavailable.                                                                                                                         | Expected sample TTR without replacement.                                  |
-| voc-D                      | Repeated subsample TTR at sizes (commonly $35$–$50$); fit $\mathrm{TTR}(n)=\frac{D}{n}\left(\sqrt{1+\frac{2n}{D}}-1\right)$ by least squares; record protocol and seed.                                                                                                                | Fitted diversity parameter; sample size matters.                          |
-| Maas                       | $a^2=\frac{\ln N-\ln V}{(\ln N)^2}$                                                                                                                                                                                                                                                    | Smaller suggests greater diversity; $N>1$.                                |
+| HD-D                       | For sample size $d$ (often $42$), $\mathrm{HD\text{-}D}=\frac{1}{d}\sum_{i=1}^{V}\left[1-\frac{\binom{N-f_i}{d}}{\binom{N}{d}}\right]$. If $N\lt d$, unavailable.                                                                                                                      | Expected sample TTR without replacement.                                  |
+| voc-D                      | Repeated subsample TTR at sizes (commonly $35\text{–}50$); fit $\mathrm{TTR}(n)=\frac{D}{n}\left(\sqrt{1+\frac{2n}{D}}-1\right)$ by least squares; record protocol and seed.                                                                                                           | Fitted diversity parameter; sample size matters.                          |
+| Maas                       | $a^2=\frac{\ln N-\ln V}{(\ln N)^2}$                                                                                                                                                                                                                                                    | Smaller suggests greater diversity; $N\gt 1$.                             |
 | Yule K                     | $K=10^4\frac{\sum_{i=1}^{V}f_i^2-N}{N^2}$                                                                                                                                                                                                                                              | Repetition concentration.                                                 |
 | Simpson concentration      | $D=\frac{\sum_{i=1}^{V}f_i(f_i-1)}{N(N-1)}$; diversity $=1-D$.                                                                                                                                                                                                                         | Probability two distinct tokens drawn without replacement have same type. |
-| Herdan C                   | $C=\frac{\ln V}{\ln N}$                                                                                                                                                                                                                                                                | Log diversity; $N>1$.                                                     |
+| Herdan C                   | $C=\frac{\ln V}{\ln N}$                                                                                                                                                                                                                                                                | Log diversity; $N\gt 1$.                                                  |
 | Honoré R                   | $R=\frac{100\ln N}{1-V_1/V}$                                                                                                                                                                                                                                                           | Undefined when every type is hapax.                                       |
 | Hapax ratios               | $V_1/V$ or $V_1/N$ (name denominator); dislegomena $V_2/V$.                                                                                                                                                                                                                            | Rare types, not novelty proof.                                            |
 | Zipf / Heaps               | Rank-frequency $f(r)\approx Cr^{-s}$; vocabulary growth $V(N)\approx KN^\beta$. Fit log regressions across corpus sizes; check residuals.                                                                                                                                              | Descriptive scaling, not quality.                                         |
@@ -984,10 +977,7 @@ difficulty.
 **Flesch-Kincaid Grade Level:**
 
 $$
-\begin{aligned}
-FKGL ={}& 0.39\left(\frac{\text{Total Words}}{\text{Total Sentences}}\right)\\
-&+ 11.8\left(\frac{\text{Total Syllables}}{\text{Total Words}}\right)-15.59
-\end{aligned}
+FKGL = 0.39\left(\frac{\text{Total Words}}{\text{Total Sentences}}\right) + 11.8\left(\frac{\text{Total Syllables}}{\text{Total Words}}\right) - 15.59
 $$
 
 Estimates the U.S. school grade level needed to understand the text. Lower
@@ -996,22 +986,16 @@ values indicate easier reading.
 **Flesch Reading Ease:**
 
 $$
-\begin{aligned}
-FRE ={}& 206.835-1.015\left(\frac{\text{Total Words}}{\text{Total Sentences}}\right)\\
-&-84.6\left(\frac{\text{Total Syllables}}{\text{Total Words}}\right)
-\end{aligned}
+FRE = 206.835 - 1.015\left(\frac{\text{Total Words}}{\text{Total Sentences}}\right) - 84.6\left(\frac{\text{Total Syllables}}{\text{Total Words}}\right)
 $$
 
-Score range: $0$–$100$. Higher values indicate easier reading. Scores can fall
+Score range: $0\text{–}100$. Higher values indicate easier reading. Scores can fall
 outside 0–100; no universal poetry norm applies.
 
 **Gunning Fog Index:**
 
 $$
-\begin{aligned}
-GFI = 0.4\Bigg[&\left(\frac{\text{Words}}{\text{Sentences}}\right)\\
-&+100\left(\frac{\text{Complex Words}}{\text{Words}}\right)\Bigg]
-\end{aligned}
+GFI = 0.4\left[\left(\frac{\text{Words}}{\text{Sentences}}\right) + 100\left(\frac{\text{Complex Words}}{\text{Words}}\right)\right]
 $$
 
 Here, "complex words" are words with $3$ or more syllables (excluding proper
@@ -1030,10 +1014,7 @@ average number of sentences per $100$ words.
 **Automated Readability Index (ARI):**
 
 $$
-\begin{aligned}
-ARI ={}&4.71\left(\frac{\text{Characters}}{\text{Words}}\right)\\
-&+0.5\left(\frac{\text{Words}}{\text{Sentences}}\right)-21.43
-\end{aligned}
+ARI = 4.71\left(\frac{\text{Characters}}{\text{Words}}\right) + 0.5\left(\frac{\text{Words}}{\text{Sentences}}\right) - 21.43
 $$
 
 **SMOG Index (Simple Measure of Gobbledygook):**
@@ -1078,8 +1059,7 @@ $\mathrm{AWL}$ is mean visual units per word using the paper\'s segmentation;
 $\mathrm{PSW}$ is the count of words with more than two syllables;
 $\mathrm{PSW}_{30}$ is $\mathrm{PSW}$ normalized to $30$ sentences; and
 $\mathrm{JUK}$ is the consonant-conjunct count normalized to $50$ sentences.
-Specifically, $\mathrm{JUK}=50\times\frac{\text{conjunct count}}{\text{sentence
-count}}$. Do not substitute percentages or raw JUK. The authors studied prose
+Specifically, $\mathrm{JUK}=50\times\frac{\text{conjunct count}}{\text{sentence count}}$. Do not substitute percentages or raw JUK. The authors studied prose
 excerpts of 400–1000 words; validation RMSE for RH1/RH2 was 1.04/0.81, for
 RB1/RB2 0.85/1.13 in their test. These are study-specific readability estimates,
 not universal grade equivalents or validated short-poetry scores. Example
@@ -1091,8 +1071,7 @@ phonological features can complement but not replace script-specific
 readability.
 
 **Matra Complexity Index (proposed descriptive metric):**
-$\mathrm{MCI}=100\times\frac{\text{heavy syllables}}{\text{all classified
-syllables}}$. It measures weight distribution, not difficulty, sonority or
+$\mathrm{MCI}=100\times\frac{\text{heavy syllables}}{\text{all classified syllables}}$. It measures weight distribution, not difficulty, sonority or
 quality without validation.
 
 ### 8.4 Sentiment Analysis & Computational Aesthetics
@@ -1130,14 +1109,10 @@ themselves establish the audience's aesthetic experience:
 - **Vector Mapping:**
 
 $$
-\begin{aligned}
-\vec{P}_{\text{rasa}} = [&\text{Shringara}, \text{Hasya}, \text{Karuna},\\
-&\text{Raudra}, \text{Veera}, \text{Bhayanaka},\\
-&\text{Bibhatsa}, \text{Adbhuta}, \text{Shanta}]
-\end{aligned}
+\vec{P}_{\mathrm{rasa}} = [\text{Shringara}, \text{Hasya}, \text{Karuna}, \text{Raudra}, \text{Veera}, \text{Bhayanaka}, \text{Bibhatsa}, \text{Adbhuta}, \text{Shanta}]
 $$
 
-- **Dominant predicted label:** $\operatorname*{arg\,max}$ of the probability
+- **Dominant predicted label:** $\arg\max$ of the probability
   vector identifies the model’s highest-scored class, not the reader’s actual
   aesthetic experience. Use an explicit label set, calibrated classifier or
   annotated cues; allow mixed rasa and abstention. Colors are historical
@@ -1193,12 +1168,12 @@ distribution, entropy and Jensen–Shannon divergence between adjacent
 distributions. For distributions $P$ and $Q$:
 
 $$
-\operatorname{JSD}(P,Q)=H\left(\frac{P+Q}{2}\right)-\frac{1}{2}H(P)-\frac{1}{2}H(Q)
+\mathrm{JSD}(P,Q)=H\left(\frac{P+Q}{2}\right)-\frac{1}{2}H(P)-\frac{1}{2}H(Q)
 $$
 
 Mixed emotion can be multi-label rather than forced into a single probability
 distribution. Validate with human labels, confusion matrices, per-class
-precision, recall, $F_1$, macro-$F_1$ and calibration; hold out poems and
+precision, recall, $F_1$, macro $F_1$ and calibration; hold out poems and
 authors. For irony or sarcasm, speaker and reader responses may differ. For
 therapeutic or wellbeing studies, measure consented reader self-report before
 and after, use appropriate comparison groups and validated instruments, and
@@ -1222,8 +1197,7 @@ mathematical and geometric constraints (**Bandhas**). Three categories:
 - **Constraint Satisfaction Score:**
   $\mathrm{CSS}=1-\frac{\text{violations}}{\text{total constraints}}$; $1.0$
   indicates that all assessed constraints pass.
-- **Combinatorial complexity:** $I_c=-\log_2\left(\frac{\text{valid
-  arrangements}}{\text{total arrangements}}\right)$.
+- **Combinatorial complexity:** $I_c=-\log_2\left(\frac{\text{valid arrangements}}{\text{total arrangements}}\right)$.
 - **Yamaka restrictions:** The same syllable sequence has a different meaning;
   the number of valid splits can be represented as $N_{\mathrm{valid}}=f(B)$,
   where $B$ denotes the permitted word-boundary positions.
@@ -1244,19 +1218,13 @@ $$
 Conditional entropy and mutual information are:
 
 $$
-\begin{aligned}
-H(Y\mid X)&=-\sum_{x,y}p(x,y)\log_2 p(y\mid x)\\
-I(X;Y)&=H(Y)-H(Y\mid X)
-\end{aligned}
+H(Y\mid X)=-\sum_{x,y}p(x,y)\log_2 p(y\mid x), \qquad I(X;Y)=H(Y)-H(Y\mid X)
 $$
 
 Pointwise surprisal and language-model perplexity are:
 
 $$
-\begin{aligned}
-s_t&=-\log_2 P(x_t\mid x_{<t})\\
-\mathrm{PPL}&=\exp\left[-\frac{1}{N}\sum_{t=1}^{N}\ln P(x_t\mid\text{context})\right]
-\end{aligned}
+s_t=-\log_2 P(x_t\mid x_{<t}), \qquad \mathrm{PPL}=\exp\left[-\frac{1}{N}\sum_{t=1}^{N}\ln P(x_t\mid\text{context})\right]
 $$
 
 Use the same model, tokenizer and context and report the scoring unit;
@@ -1272,33 +1240,29 @@ short poem.
 ### 8.7 Embedding-Based Similarity & Novelty
 
 - **Semantic similarity to canon/genre prototypes:** Compute
-  $\operatorname{cos}(\mathbf{e}_p,\mathbf{e}_c)$ between a passage embedding
+  $\cos(\mathbf{e}_p,\mathbf{e}_c)$ between a passage embedding
   and each canonical exemplar.
-- **Novelty score:** $N=1-\max_{c\in
-  C}\operatorname{sim}(\mathbf{e}_p,\mathbf{e}_c)$.
+- **Novelty score:** $N=1-\max_{c\in C}\mathrm{sim}(\mathbf{e}_p,\mathbf{e}_c)$.
 
 For nonzero embedding vectors $\mathbf{a}$ and $\mathbf{b}$, cosine similarity
 is:
 
 $$
-\operatorname{cos}(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}
+\cos(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert \lVert\mathbf{b}\rVert}
 $$
 
 It is undefined for zero vectors. For a declared, nonempty comparator corpus
 $C$, define maximum similarity and bounded descriptive novelty as:
 
 $$
-\begin{aligned}
-S_{\max}&=\max_{c\in C}\operatorname{cos}(\mathbf{e}_p,\mathbf{e}_c)\\
-N_b&=1-\frac{1+S_{\max}}{2}\in[0,1]
-\end{aligned}
+S_{\max}=\max_{c\in C}\cos(\mathbf{e}_p,\mathbf{e}_c), \qquad N_b=1-\frac{1+S_{\max}}{2}\in[0,1]
 $$
 
 This measures distance to available vectors, not originality. For $m\geq2$
 lines, adjacent-line cohesion is:
 
 $$
-C_{\mathrm{adj}}=\frac{1}{m-1}\sum_{i=1}^{m-1}\operatorname{cos}(\mathbf{e}_i,\mathbf{e}_{i+1})
+C_{\mathrm{adj}}=\frac{1}{m-1}\sum_{i=1}^{m-1}\cos(\mathbf{e}_i,\mathbf{e}_{i+1})
 $$
 
 Also inspect minimum and transition profile, because intentional volta can lower
@@ -1317,7 +1281,7 @@ universal quality laws.
 **Birkhoff and empirical aesthetics:** George David Birkhoff, _Aesthetic
 Measure_ (1933), proposed $M=O/C$ (order divided by complexity) and applied it
 to English poetry, including phonemic organization. Define order and complexity
-in a specified domain and require $C>0$; a toy index with $O=8$ and $C=4$ gives
+in a specified domain and require $C\gt 0$; a toy index with $O=8$ and $C=4$ gives
 $M=2$, not an authentic Birkhoff poetry score. Max Bense and Abraham Moles
 extended information-aesthetic approaches.
 [Scholarly overview](https://karolinum.cz/en/journal/auc-philosophica-et-historica/year-2015/issue-1/issue-year-2015/article-5184).
@@ -1325,7 +1289,7 @@ This predates the fictional Pritchard scale; no direct causal influence is
 established. Empirical work by
 [Kao & Jurafsky (2012)](https://aclanthology.org/W12-2502/) compares
 award-winning and amateur contemporary English poets. In that sample,
-the reported proportions of concrete-object words were $4.1\%$ and $1.5\%$
+the reported proportions of concrete-object words were $4.1$% and $1.5$%
 respectively, and were a strong predictor of the group distinction. The study does not
 establish concreteness as a universal criterion of poetic quality. MRC or
 Brysbaert concreteness/imageability norms require stated coverage.
@@ -1356,7 +1320,7 @@ renormalize independently on each tested poem. Missing observations remain null;
 show coverage.
 
 $$
-G_{\rm comp}=\frac{\sum_{i\in A}w_i f_i(x_i)}{\sum_{i\in A}w_i}
+G_{\mathrm{comp}}=\frac{\sum_{i\in A}w_i f_i(x_i)}{\sum_{i\in A}w_i}
 $$
 
 Here $A$ is the observed applicable set and $f_i$ maps a feature to a
@@ -1549,8 +1513,7 @@ evokes the intended emotion?
 single, precise image — in the fewest words for maximum intellectual/emotional
 complex. Measure: economy of language used to convey dense meaning.
 
-**Heuristic formula:** $I_w\approx\frac{\text{semantic density}}{\text{word
-count}}$. Hard to compute exactly, but approximated with lexical density and
+**Heuristic formula:** $I_w\approx\frac{\text{semantic density}}{\text{word count}}$. Hard to compute exactly, but approximated with lexical density and
 surprisal measures (see NLP section).
 
 ---
@@ -1707,7 +1670,7 @@ traversal. These are general computational representations, not proofs that
 every historical bandha follows the same geometry.
 $\mathrm{CSS}=\frac{\text{passed constraints}}{\text{tested constraints}}$ with
 uncertainty and coverage; if all arrangements are equally likely and valid
-arrangements $>0$, information is $\log_2(\text{total}/\text{valid})$; if no
+arrangements $\gt 0$, information is $\log_2(\text{total}/\text{valid})$; if no
 solution, report infeasible, not infinite craft quality. Acrostics, telestichs,
 mesostics, calligrammes, concrete poetry (including Apollinaire and Noigandres),
 Lettrist/sound poetry, found/erasure, cento, conceptual and code poetry need
@@ -1770,7 +1733,7 @@ count, coverage and annotator agreement. Multiple labels may overlap.
 
 | Feature                        | Reproducible definition / method                                                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phoneme profile                | Counts by phoneme and class divided by classified phonemes; vowel/consonant ratio $V/C$ ($C>0$), plosive, fricative and sibilant densities, entropy of phoneme frequencies. IPA or a declared inventory, not letters.                                                                                                                                                                                |
+| Phoneme profile                | Counts by phoneme and class divided by classified phonemes; vowel/consonant ratio $V/C$ ($C\gt 0$), plosive, fricative and sibilant densities, entropy of phoneme frequencies. IPA or a declared inventory, not letters.                                                                                                                                                                             |
 | Alliteration                   | Adjacent or windowed stressed-word onset comparisons: $\frac{\text{equal onsets}}{\text{eligible pairs}}$; optionally count onset-repeat runs. Declare treatment of vowel onsets and zero onsets.                                                                                                                                                                                                    |
 | Assonance / consonance         | Compare stressed nuclei / postnuclear consonant sequences in a declared window; $\frac{\text{matching eligible pairs}}{\text{total eligible pairs}}$. Distinguish internal vs end rhyme.                                                                                                                                                                                                             |
 | Sonority                       | Assign language-specific ordinal phoneme ranks, count rises/falls across syllable positions and cluster violations against a chosen syllable profile. Vowel quality and cluster complexity are descriptive, not intrinsic euphony.                                                                                                                                                                   |
@@ -1845,14 +1808,12 @@ poem's intention rather than treating them as one universal sound-quality score.
   $\mathrm{PMI}(x,y)=\log_2\frac{p(x,y)}{p(x)p(y)}$ with smoothing declared; low
   counts inflate PMI. For corpus keyness, use $2\times2$ observed counts $O$ and
   expected counts $E$, with log-likelihood $G^2=2\sum O\ln(O/E)$ (zero terms
-  contribute $0$), accompanied by the log ratio $\log_2(\text{relative
-  frequencies})$ with smoothing and multiple-testing control.
+  contribute $0$), accompanied by the log ratio $\log_2(\text{relative frequencies})$ with smoothing and multiple-testing control.
 - Co-occurrence graph: nodes tokens/lemmas/motifs, edge weight counts or PMI for
   fixed window; degree, weighted degree, clustering and community detection; use
   matched null models. Semantic networks may use thresholded cosine; character
   networks in narrative verse require entity resolution. Markov transition
-  probability $P(j\mid i)=\frac{\operatorname{count}(i\to
-  j)}{\operatorname{count}(i\to *)}$ with smoothing, compare held-out
+  probability $P(j\mid i)=\frac{\mathrm{count}(i\to j)}{\mathrm{count}(i\to *)}$ with smoothing, compare held-out
   likelihood. Topic modeling (LDA, NMF, BERTopic) operates on a corpus; short
   poems may require aggregation, topic coherence and human inspection. Do not
   infer a theme from a cluster label alone.
@@ -1866,11 +1827,9 @@ poem's intention rather than treating them as one universal sound-quality score.
 - Originality: exact hash plus normalized n-gram retrieval; Jaccard similarity
   $J(A,B)=\frac{|A\cap B|}{|A\cup B|}$, longest common spans, semantic retrieval
   and human source verification. For generated corpora
-  $\mathrm{Distinct}_n=\frac{\text{unique }n\text{-grams}}{\text{total
-  }n\text{-grams}}$; Self-BLEU averages BLEU of each output against the others
+  $\mathrm{Distinct}_n=\frac{\text{unique }n\text{-grams}}{\text{total }n\text{-grams}}$; Self-BLEU averages BLEU of each output against the others
   (high may indicate redundancy); compare equal-length/sized samples and prompt
-  types. N-gram novelty is $\frac{\text{generated }n\text{-grams absent from the
-  declared reference}}{\text{total generated }n\text{-grams}}$; syntactic
+  types. N-gram novelty is $\frac{\text{generated }n\text{-grams absent from the declared reference}}{\text{total generated }n\text{-grams}}$; syntactic
   novelty uses analogous parse patterns. Similarity, novelty and AI text
   detection cannot establish plagiarism or human authorship; watermark checks
   only for a known supported scheme and valid metadata.
@@ -1887,8 +1846,8 @@ poem's intention rather than treating them as one universal sound-quality score.
   divergence, not correctness.
 - Reader-facing models: recommendation uses preference feedback and content
   similarity with privacy and diversity checks; evaluate held-out ranking
-  ($\mathrm{precision}@k$ and $\mathrm{NDCG}@k$). Classification of
-  genre/period/movement uses explicit labels, macro-$F_1$ and open-set
+  ($\mathrm{precision}\text{@}k$ and $\mathrm{NDCG}\text{@}k$). Classification of
+  genre/period/movement uses explicit labels, macro $F_1$ and open-set
   uncertainty. Prize or publication prediction needs actual submission
   denominators, time/venue controls, outcome imbalance and leakage controls; it
   is not a literary quality measure.
@@ -1907,8 +1866,7 @@ $$
 
 ### 14.2 Type-Token Ratio (TTR)
 
-Given a token sequence $T$ of length $N$, and the set of unique types $V =
-\{\text{unique elements of } T\}$:
+Given a token sequence $T$ of length $N$, and the set of unique types $V = \{\text{unique elements of } T\}$:
 
 $$
 TTR = \frac{|V|}{N}
@@ -1919,11 +1877,9 @@ $$
 Let $E$ be evaluable lines with pronunciation-based rhyme keys and $R$ be
 matching pairs. Pair density is $D_{\mathrm{pair}}=\frac{R}{\binom{|E|}{2}}$
 when $|E|\geq2$; it is a valid graph statistic but falls with length for paired
-rhyme. Prefer rhyme participation, $D_{\mathrm{part}}=\frac{\text{evaluable
-lines in repeated rhyme classes}}{|E|}$; report coverage $|E|/n$. For target
+rhyme. Prefer rhyme participation, $D_{\mathrm{part}}=\frac{\text{evaluable lines in repeated rhyme classes}}{|E|}$; report coverage $|E|/n$. For target
 scheme use required matching and nonmatching pairs and report each separately
-(or balanced mean). Windowed density uses only pairs with line distance $\leq
-k$; report $k$. For $14$ lines with ABAB CDCD EFEF GG have participation $1$ and
+(or balanced mean). Windowed density uses only pairs with line distance $\leq k$; report $k$. For $14$ lines with ABAB CDCD EFEF GG have participation $1$ and
 pair density $7/91\approx0.0769$. Distinguish repeated exact words from rhyme
 under the applicable tradition.
 
@@ -2047,17 +2003,16 @@ agreement. For continuous ratings use appropriate ICC and Bland–Altman analysi
 specify design. Test-retest and inter-rater reliability are distinct from
 construct, criterion and content validity.
 
-**Validation:** meter accuracy $=\frac{\text{correct lines or
-poems}}{\text{evaluable labeled items}}$ (name grain); exact pattern match and
+**Validation:** meter accuracy $=\frac{\text{correct lines or poems}}{\text{evaluable labeled items}}$ (name grain); exact pattern match and
 per-position precision/recall; segmentation boundary $F_1$; classifier
-macro/micro-$F_1$, confusion matrix, Brier score/calibration for probabilistic
+macro/micro $F_1$, confusion matrix, Brier score/calibration for probabilistic
 predictions. Compare baseline, model and human annotators on the same held-out
 split. Bootstrap by poem or author (not individual correlated tokens), report
-$95\%$ intervals; use paired permutation or appropriate rank tests for paired
+$95$% intervals; use paired permutation or appropriate rank tests for paired
 comparison, report effect sizes and adjust for multiple tests. For rubrics
 calibrate anchors with independent expert samples, preserve dissent, assess
 genre/dialect fairness; use held-out human ratings for learned feature
-weighting. A proposed $0$–$10$ rubric is not empirically validated merely by
+weighting. A proposed $0\text{–}10$ rubric is not empirically validated merely by
 explicit weights.
 
 **LLM-as-judge:** anonymize author/model source, randomize and swap candidate
@@ -2140,7 +2095,7 @@ evidence-aligned examples rather than unexplained composite ranking.
 | **Evolutionary Algorithms**             | Computational           | Yes (Optimization)                | Metrical + Semantic                                   | 2010s+               |
 | **Stylometry**                          | Quantitative            | Yes (Statistics)                  | Authorial Style                                       | 19th Century+        |
 | **Poetry Out Loud**                     | Competition             | No (Rubric)                       | Performance Quality                                   | 2000s                |
-| **Poetry Slam**                         | Competition             | No ($0$–$10$ scale)               | Performance + Content                                 | 1980s+               |
+| **Poetry Slam**                         | Competition             | No ($0\text{–}10$ scale)          | Performance + Content                                 | 1980s+               |
 | **100-Point System**                    | Competition             | Yes (Numeric)                     | Multi-Criteria Scoring                                | Modern               |
 | **Sonnet/Haiku Rubrics**                | Formal                  | No (Checklist)                    | Form Compliance                                       | Traditional          |
 | **Villanelle Structure**                | Formal                  | No (Checklist)                    | Form Compliance                                       | Traditional          |
@@ -2293,7 +2248,7 @@ For a ten-line classical ghazal with no additional matla, expected qafiya slots
 rhyme. For ghair-muraddaf there is no radif requirement; for additional matla at
 couplet 2, slot 3 is added. Example phonological test, not an authentic complete
 ghazal: in a selected reading `نہ` /na/ is short $L$, `دل` /dil/ is heavy $G$,
-`میں` /mẽː/ is $G$; the three syllables yield $L\,G\,G$, consistent with a
+`میں` /mẽː/ is $G$; the three syllables yield $L\ G\ G$, consistent with a
 faʿūlun-type pattern under that profile. Test legal variant against an entire
 misra and intersect across all lines; one foot does not identify a bahr. If all
 ten misras share compatible bahr A but one has only B, intersection is empty and
@@ -2307,7 +2262,7 @@ Gujarati phrase `મારું ઘર` (my house), one possible standard pronu
 `mā-rũ ghar`: G G G under a simple quantity profile (long vowels and closed
 ghar), total 6; nasalization of a vowel alone is not an extra mātrā. Compare
 alternative dialect realizations, do not infer a whole meter from a phrase.
-Sanskrit `आत्मा` (āt-mā) is $G\,G$, total $4$, not 5 because the cluster does not
+Sanskrit `आत्मा` (āt-mā) is $G\ G$, total $4$, not 5 because the cluster does not
 add an extra unit to an already heavy syllable. Mandākrāntā synthetic pattern
 `GGGGLLLLLGGLGGLGG` expands ma bha na ta ta G G ($17$ syllables); validate yati
 positions $4/10$ using actual word boundaries. These examples demonstrate
@@ -2317,9 +2272,19 @@ individual weight and form rules, not complete poem evaluations.
 
 - Chitrakavya: $16$ equiprobable arrangements with $2$ valid give
   $\log_2(16/2)=3$ bits; $7$ of $8$ verified constraints give
-  $\mathrm{CSS}=0.875$. Grid $\begin{pmatrix}A&B\\B&A\end{pmatrix}$ reads AB
-  horizontally top and vertically left; verify actual profile paths rather than
-  treating a tiny symmetric example as a historical bandha.
+  $\mathrm{CSS}=0.875$. Grid
+
+$$
+\begin{pmatrix}
+A & B \\
+B & A
+\end{pmatrix}
+$$
+
+reads AB
+horizontally top and vertically left; verify actual profile paths rather than
+treating a tiny symmetric example as a historical bandha.
+
 - Cohort annotation: rater A: $[0,1,1,0]$; rater B: $[0,1,0,0]$; observed
   agreement $=3/4$, expected agreement $=0.5$, and Cohen's $\kappa=0.5$. This is
   a toy agreement example, not evidence of deployed evaluator validity.
@@ -2327,7 +2292,7 @@ individual weight and form rules, not complete poem evaluations.
   imagery 9 (20%), impact 8 (20%), cultural fidelity N/A (10%), originality 7
   (10%). Weighted score
   $=\frac{25\times8+15\times7+20\times9+20\times8+10\times7}{90}\approx7.94$;
-  observed coverage is $100\%$ of applicable weight. Separate unavailable meter
+  observed coverage is $100$% of applicable weight. Separate unavailable meter
   data and mandatory formal failure.
 
 ---
