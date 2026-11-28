@@ -1224,7 +1224,7 @@ $$
 Pointwise surprisal and language-model perplexity are:
 
 $$
-s_t=-\log_2 P(x_t\mid x_{<t}), \qquad \mathrm{PPL}=\exp\left[-\frac{1}{N}\sum_{t=1}^{N}\ln P(x_t\mid\text{context})\right]
+s_t=-\log_2 P(x_t\mid x_{\lt t}), \qquad \mathrm{PPL}=\exp\left[-\frac{1}{N}\sum_{t=1}^{N}\ln P(x_t\mid\text{context})\right]
 $$
 
 Use the same model, tokenizer and context and report the scoring unit;
